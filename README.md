@@ -38,9 +38,10 @@ Opciones por efecto: `enabled`, `intensity`, `speed`, `size`, `position`, `frequ
 
 ## Interruptor para el usuario final
 
-Un switch animado (🎄) permite a cada persona apagar los efectos: se desvanecen y se libera todo (DOM, loop, listeners). La elección se guarda en `localStorage` (`theme-sdk:user-off`) y se respeta en próximas visitas. El switch solo aparece mientras la temática está en temporada.
+Un switch animado (🎄) permite a cada persona apagar los efectos: se desvanecen y se libera todo (DOM, loop, listeners). La elección se guarda en `localStorage` (`theme-sdk:user-pref`: `on`/`off`) y se respeta en próximas visitas. El switch solo aparece mientras la temática está en temporada.
 
-- `userToggle` (default `true`): `false` lo oculta en esa app.
+- `defaultEnabled` (default `false`): estado inicial para quien aún no eligió. **Por defecto los efectos arrancan APAGADOS** y cada usuario los enciende con el switch (opt-in). Con `true` arrancan encendidos y el usuario puede apagarlos. La elección del usuario siempre manda sobre este valor.
+- `userToggle` (default `true`): `false` lo oculta en esa app. Ojo: con `defaultEnabled: false` y sin switch nadie podría encender los efectos.
 - `togglePosition`: `top-right` (default) · `top-left` · `bottom-right` · `bottom-left`.
 - Accesible: `role="switch"`, `aria-checked`, `aria-label`, foco visible y operable con teclado.
 

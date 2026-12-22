@@ -8,7 +8,8 @@ export const DEFAULTS = {
   respectReducedMotion: true,
   refreshMinutes: 10,
   zIndex: 2147483000,
-  userToggle: true, // interruptor para que el usuario final apague los efectos
+  userToggle: true, // interruptor para que el usuario final apague/encienda los efectos
+  defaultEnabled: false, // estado inicial para quien aun no eligio: false = arranca APAGADO (opt-in)
   togglePosition: 'top-right', // top-right | top-left | bottom-right | bottom-left
   messages: [],
   effects: {},

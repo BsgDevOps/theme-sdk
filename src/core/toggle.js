@@ -33,9 +33,10 @@ export function createToggle({ position, zIndex, checked, onChange }) {
 
   const btn = el('button', { type: 'button', role: 'switch' });
   const ico = el('span', { class: 'ico', 'aria-hidden': 'true' }, '🎄');
+  const label = el('span', { class: 'lbl', 'aria-hidden': 'true' }, 'Navidad'); // visible aunque este apagado
   const track = el('span', { class: 'track' });
   track.appendChild(el('span', { class: 'knob' }));
-  btn.append(ico, track);
+  btn.append(ico, label, track);
   shadow.append(style, btn);
 
   function setChecked(v) {

@@ -53,7 +53,7 @@ Aquí usamos el código fuente directo (ESM); requiere servir por HTTP (npm run 
   import ThemeSDK from '../src/index.js';
   const FX = ['snow', 'lights', 'snowmen', 'sleigh', 'tree', 'gifts', 'messages'];
   const $ = (id) => document.getElementById(id);
-  const start = () => ThemeSDK.init({ configUrl: '../config/config.json' });
+  const start = () => ThemeSDK.init({ configUrl: '../config/config.json', defaultEnabled: true });
 
   $('ver').textContent = 'v' + ThemeSDK.version;
   $('fx').innerHTML = FX.map((n) => `<label><input type="checkbox" data-fx="${n}" checked> ${n}</label>`).join('');

@@ -6,6 +6,7 @@
   "endDate": "2027-01-06",
   "refreshMinutes": 10,
   "userToggle": true,
+  "defaultEnabled": false,
   "togglePosition": "top-right",
   "messages": [
     "¡Feliz Navidad! 🎄",

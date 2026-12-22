@@ -7,17 +7,20 @@ import { deepMerge, el } from './util.js';
 import { createToggle } from './toggle.js';
 
 const themes = {};
-const PREF_KEY = 'theme-sdk:user-off';
+const PREF_KEY = 'theme-sdk:user-pref';
+/** Eleccion explicita del usuario: 'on' | 'off' | null (sin elegir => manda cfg.defaultEnabled). */
 function readPref() {
   try {
-    return localStorage.getItem(PREF_KEY) === '1';
+    const v = localStorage.getItem(PREF_KEY);
+    return v === 'on' || v === 'off' ? v : null;
   } catch (_) {
-    return false;
+    return null;
   }
 }
+const isUserOff = (cfg) => (state.pref ? state.pref === 'off' : !cfg.defaultEnabled);
 const state = {
   toggle: null,
-  userOff: readPref(), // preferencia del usuario final, persistida en localStorage
+  pref: readPref(), // preferencia del usuario final, persistida en localStorage
   fadeT: 0,
   inited: false,
   local: {}, // init options + cambios en runtime (maxima prioridad)
@@ -78,7 +81,7 @@ function syncToggle(cfg) {
   state.toggle = createToggle({
     position: cfg.togglePosition,
     zIndex: cfg.zIndex,
-    checked: !state.userOff,
+    checked: !isUserOff(cfg),
     onChange: (on) => setUserOff(!on),
   });
 }
@@ -89,9 +92,9 @@ function fadeIn(ov) {
 }
 
 function setUserOff(off) {
-  state.userOff = off;
+  state.pref = off ? 'off' : 'on';
   try {
-    off ? localStorage.setItem(PREF_KEY, '1') : localStorage.removeItem(PREF_KEY);
+    localStorage.setItem(PREF_KEY, state.pref);
   } catch (_) {}
   clearTimeout(state.fadeT);
   if (off && state.overlay) {
@@ -131,7 +134,7 @@ function sync() {
   }
   if (!document.body) return void document.addEventListener('DOMContentLoaded', sync, { once: true });
   syncToggle(cfg); // el interruptor sigue visible aunque el usuario apague los efectos
-  if (state.userOff) return teardown();
+  if (isUserOff(cfg)) return teardown();
 
   if (state.themeName && state.themeName !== theme.name) teardown();
   state.themeName = theme.name;
