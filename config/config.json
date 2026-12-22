@@ -1,0 +1,24 @@
+{
+  "enabled": true,
+  "killSwitch": false,
+  "theme": "christmas",
+  "startDate": "2026-12-01",
+  "endDate": "2027-01-06",
+  "refreshMinutes": 10,
+  "userToggle": true,
+  "togglePosition": "top-right",
+  "messages": [
+    "¡Feliz Navidad! 🎄",
+    "Que tengas unas fiestas llenas de alegría ✨",
+    "¡Felices Fiestas y próspero Año Nuevo! 🎁"
+  ],
+  "effects": {
+    "snow":    { "enabled": true,  "intensity": 1,   "speed": 1,   "size": 1,   "position": "full" },
+    "lights":  { "enabled": true,  "intensity": 1,   "speed": 1,   "size": 1,   "position": "top" },
+    "snowmen": { "enabled": true,  "size": 1,         "position": "bottom-left" },
+    "sleigh":  { "enabled": true,  "size": 1,         "speed": 1, "position": "top", "frequency": 25 },
+    "tree":    { "enabled": true,  "size": 1,         "position": "bottom-right" },
+    "gifts":   { "enabled": true,  "size": 1,         "position": "bottom-right", "frequency": 8 },
+    "messages":{ "enabled": true,  "size": 1,         "position": "top", "frequency": 30 }
+  }
+}

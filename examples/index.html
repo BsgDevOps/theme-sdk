@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo – Theme SDK (Navidad)</title>
+<style>
+  body{font:16px/1.6 system-ui,sans-serif;margin:0;background:#f4f7fb;color:#1c2b3a}
+  main{max-width:640px;margin:90px auto 140px;padding:0 20px}
+  h1{margin-top:0}
+  form,.card{background:#fff;border:1px solid #dbe4ee;border-radius:10px;padding:16px;margin:16px 0}
+  input,button{font:inherit;padding:8px 12px;border-radius:6px;border:1px solid #b8c7d8}
+  button{background:#1c6dd0;color:#fff;border-color:#1c6dd0;cursor:pointer}
+  #panel{position:fixed;top:100px;right:16px;width:250px;background:#fff;border:1px solid #dbe4ee;border-radius:10px;padding:12px;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.12);z-index:10}
+  #panel h3{margin:0 0 8px;font-size:15px}
+  #panel label{display:block;margin:4px 0}
+  #panel input[type=range]{width:100%;padding:0}
+  #panel button{margin:4px 4px 0 0;padding:4px 8px;font-size:13px}
+  @media (max-width:900px){#panel{position:static;width:auto;margin:80px 16px 0}}
+</style>
+</head>
+<body>
+<div id="panel">
+  <h3>🎛️ Panel de prueba <small id="ver"></small></h3>
+  <label><input type="checkbox" id="global" checked> Animaciones (global)</label>
+  <hr>
+  <div id="fx"></div>
+  <hr>
+  <label>Intensidad <input type="range" id="intensity" min="0.2" max="2" step="0.1" value="1"></label>
+  <label>Velocidad <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+  <label>Tamaño <input type="range" id="size" min="0.6" max="2" step="0.1" value="1"></label>
+  <button id="off-season">Fuera de temporada</button>
+  <button id="in-season">Restaurar fechas</button>
+  <button id="destroy">destroy()</button>
+  <button id="init">init()</button>
+</div>
+
+<main>
+  <h1>Mi aplicación (cualquier stack)</h1>
+  <p>Esta página no sabe nada de Navidad. El SDK se carga con un solo <code>&lt;script&gt;</code> y todo lo que ves flotando está en un overlay con <code>pointer-events:none</code>: podés hacer clic y escribir debajo de la nieve.</p>
+  <form onsubmit="event.preventDefault();document.getElementById('out').textContent='Enviado: '+this.q.value">
+    <input name="q" placeholder="Escribí algo…"> <button>Enviar</button>
+    <p id="out"></p>
+  </form>
+  <div class="card"><button onclick="this.textContent='Clics: '+(this.n=(this.n||0)+1)">Clics: 0</button> <a href="#abajo">Link de navegación</a></div>
+  <div class="card" style="height:600px" id="abajo">Contenido largo para probar scroll…</div>
+</main>
+
+<!-- En producción se reemplaza por:
+<script src="https://cdn.tudominio.com/theme-sdk/v1/sdk.min.js" data-config="https://cdn.tudominio.com/theme-sdk/config.json" defer></script>
+Aquí usamos el código fuente directo (ESM); requiere servir por HTTP (npm run dev). -->
+<script type="module">
+  import ThemeSDK from '../src/index.js';
+  const FX = ['snow', 'lights', 'snowmen', 'sleigh', 'tree', 'gifts', 'messages'];
+  const $ = (id) => document.getElementById(id);
+  const start = () => ThemeSDK.init({ configUrl: '../config/config.json' });
+
+  $('ver').textContent = 'v' + ThemeSDK.version;
+  $('fx').innerHTML = FX.map((n) => `<label><input type="checkbox" data-fx="${n}" checked> ${n}</label>`).join('');
+
+  $('global').onchange = (e) => (e.target.checked ? ThemeSDK.enable() : ThemeSDK.disable());
+  document.querySelectorAll('[data-fx]').forEach((c) => (c.onchange = () => ThemeSDK.toggleEffect(c.dataset.fx, c.checked)));
+  for (const k of ['intensity', 'speed', 'size'])
+    $(k).oninput = (e) => {
+      const v = +e.target.value;
+      for (const n of ['snow', 'lights']) ThemeSDK.setEffect(n, { [k]: v });
+      if (k === 'size') for (const n of ['snowmen', 'sleigh', 'tree', 'gifts', 'messages']) ThemeSDK.setEffect(n, { size: v });
+    };
+  $('off-season').onclick = () => ThemeSDK.setConfig({ startDate: '2020-12-01', endDate: '2021-01-06' });
+  $('in-season').onclick = () => ThemeSDK.setConfig({ startDate: '2026-12-01', endDate: '2027-01-06' });
+  $('destroy').onclick = () => ThemeSDK.destroy();
+  $('init').onclick = start;
+
+  start();
+</script>
+</body>
+</html>
